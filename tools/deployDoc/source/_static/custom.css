@@ -7,6 +7,38 @@ table.align-default {
     margin-right: 0;
 }
 
+/* sphinx_rtd_theme sets 'white-space: nowrap' on all table cells, so a long attribute value (for
+   example a requirement description) stays on one line and the table gets a horizontal scroll
+   bar. Let the values wrap; only the first column (the attribute names) stays on one line. */
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+    white-space: normal;
+}
+
+.wy-table-responsive table td:first-child {
+    white-space: nowrap;
+}
+
+/* Break long words and URLs that would still overflow the cell. */
+.wy-table-responsive table td {
+    overflow-wrap: anywhere;
+}
+
+/* The theme sizes a table to its content, so short and long tables would differ in width. */
+.rst-content table.docutils {
+    width: 100%;
+}
+
+/* The converters write each record as an admonition with a two-column attribute table. Without a
+   width, the browser splits the full-width table between both columns, so the name column width
+   depends on the value lengths of each record. A minimal width shrinks it to the longest
+   attribute name of its table, which is the same for records with the same attributes. */
+.rst-content .admonition table.docutils th:first-child:nth-last-child(2),
+.rst-content .admonition table.docutils td:first-child:nth-last-child(2) {
+    width: 1%;
+    white-space: nowrap;
+}
+
 div.admonition {
     background-color: #f7f2f3;
 }
