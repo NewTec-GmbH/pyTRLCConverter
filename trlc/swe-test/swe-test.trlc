@@ -46,6 +46,11 @@ section "SW Test Cases" {
             verifies = [SwRequirements.sw_req_process_trlc_symbols, SwRequirements.sw_req_destination_format, SwRequirements.sw_req_cli_source]
         }
 
+        SwTestCase tc_default_values {
+            description = "This test case checks whether default values of record components, declared in the TRLC model, are converted like explicitly assigned values if the record object omits the component."
+            verifies = [SwRequirements.sw_req_default_values]
+        }
+
         SwTestCase tc_verbose {
             description = "This test case check whether in verbose mode more information is printed out."
             verifies = [SwRequirements.sw_req_verbose_mode, SwRequirements.sw_req_cli_verbose]
@@ -418,6 +423,11 @@ section "SW Test Cases" {
         SwTestCase tc_reqif_relation {
             description = "This test case checks whether TRLC record reference attributes are converted to ReqIF SPEC-RELATION entries, and that array record reference attributes produce one SPEC-RELATION per element."
             verifies = [SwRequirements.sw_req_reqif_relation]
+        }
+
+        SwTestCase tc_reqif_relation_mixed_array {
+            description = "This test case checks whether an array attribute that mixes record references and tuple values produces one SPEC-RELATION per reference and exactly one warning about the non-exported values."
+            verifies = [SwRequirements.sw_req_reqif_relation_mixed_array]
         }
 
         SwTestCase tc_reqif_reqifz {

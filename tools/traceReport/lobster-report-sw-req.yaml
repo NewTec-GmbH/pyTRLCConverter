@@ -1,0 +1,35 @@
+levels:
+  - name: "SW Requirement"
+    kind: requirements
+    source: ["out/sw_req-lobster.json"]
+    requires: [["SW Code"], ["SW Test Case"], ["SW Architecture"]]
+
+  - name: "SW Constraint"
+    kind: requirements
+    source: ["out/sw_constraint-lobster.json"]
+    requires: [["SW Architecture"]]
+
+  - name: "SW Architecture"
+    kind: requirements
+    source: ["out/sw_arch-lobster.json"]
+    trace-to: ["SW Requirement", "SW Constraint"]
+
+  - name: "SW Code"
+    kind: implementation
+    source: ["out/sw_code-lobster.json"]
+    trace-to: ["SW Requirement"]
+
+  - name: "SW Test Case"
+    kind: requirements
+    source: ["out/sw_test-lobster.json"]
+    trace-to: ["SW Requirement"]
+
+  - name: "SW Test Result"
+    kind: requirements
+    source: ["out/sw_test_result-lobster.json"]
+    trace-to: ["SW Test Case"]
+
+  - name: "SW Test Code"
+    kind: implementation
+    source: ["out/sw_test_code-lobster.json"]
+    trace-to: ["SW Test Case"]

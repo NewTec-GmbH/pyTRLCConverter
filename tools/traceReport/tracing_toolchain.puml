@@ -21,7 +21,7 @@ file "Python file(s)\n(*.py)" as pythonFiles
 file "python.lobster" as pythonLobsterFile
 file "report.lobster" as reportLobsterFile
 file "online-report.lobster" as onlineReportLobsterFile
-file "lobster.conf" as lobsterConf
+file "lobster-report.yaml" as lobsterConf
 file "tracing_report.html" as tracingReportHtml
 file "tracing_online_report.html" as tracingOnlineReportHtml
 

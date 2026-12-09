@@ -200,7 +200,11 @@ class TrlcAstWalker():
 
 def get_trlc_symbols(source_items, includes):
     # lobster-trace: SwRequirements.sw_req_destination_format
+    # lobster-trace: SwRequirements.sw_req_default_values
     """Get the TRLC symbol table by parsing the given folder.
+
+    The TRLC parser assigns declared default values to omitted record components,
+    therefore the converters receive them like explicitly assigned values.
 
     Args:
         source_items ([str]|str): One or more paths to folder with TRLC files \

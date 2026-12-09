@@ -65,7 +65,7 @@ set SW_CODE_LOBSTER_OUT=%OUTPUT_DIR%\sw_code-lobster.json
 set SW_TEST_CODE_SOURCES=.\..\..\tests
 set SW_TEST_CODE_LOBSTER_OUT=%OUTPUT_DIR%\sw_test_code-lobster.json
 
-set SW_REQ_LOBSTER_REPORT_CONF=.\lobster-report-sw-req.conf
+set SW_REQ_LOBSTER_REPORT_CONF=.\lobster-report-sw-req.yaml
 set SW_REQ_LOBSTER_REPORT_OUT=%OUTPUT_DIR%\lobster-report-sw-req-lobster.json
 set SW_REQ_LOBSTER_ONLINE_REPORT_CONF=%OUTPUT_DIR%\online_report_config.yaml
 

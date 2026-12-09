@@ -1,0 +1,14 @@
+package UnionTuple
+
+Requirement req_a {
+    description = "Requirement A"
+}
+
+Requirement req_b {
+    description = "Requirement B"
+}
+
+Release rel_mixed {
+    description = "Release mixing record references and tuple values"
+    items       = [req_a, (1, 2), req_b]
+}

@@ -1,0 +1,12 @@
+package Defaults
+
+enum Status {
+    draft
+    valid
+}
+
+type Requirement {
+    description String
+    status      Status = Status.draft
+    priority    Integer = 3
+}

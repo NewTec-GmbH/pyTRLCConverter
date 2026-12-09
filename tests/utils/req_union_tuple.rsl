@@ -1,0 +1,15 @@
+package UnionTuple
+
+type Requirement {
+    description String
+}
+
+tuple Version {
+    major Integer
+    minor Integer
+}
+
+type Release {
+    description String
+    items       [Requirement, Version] [1 .. *]
+}
