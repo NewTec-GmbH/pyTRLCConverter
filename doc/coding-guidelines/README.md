@@ -40,7 +40,7 @@ Some examples from PEP8 for naming conventions:
 ## Python Version
 
 A Python version to be used by all developers, should be defined in projects.
-Versions of component packages are defined in requirements.txt
+Versions of component packages are defined in pyproject.toml
 
 ## Documentation
 
