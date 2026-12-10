@@ -43,7 +43,7 @@ It is recommended to use a virtual environment for each Python project e.g. Venv
 
 - In VS-Code: `Ctrl+Shift+P` type **Python: Create Environment**: select `Venv`.
   - When asked, select the Python version you want to work with, based on the versions installed in your machine.
-  - When asked, select `requirements-dev.txt` to be installed. This will set-up the development environment , including all the tools used in this template.
+  - When asked, select the `dev` optional dependencies from `pyproject.toml` to be installed. This will set-up the development environment, including all the tools used in this template.
   - In the background, VS Code will install all the dependencies. This may take some time.
   - To activate the virtual environment, close all terminal panels inside of VS-Code.
     You can double check if the virtual environment is active, e.g. by `pip -V` the displayed path should point to your virtual environment.
@@ -59,18 +59,12 @@ For more details see [Python environments in VS Code](https://code.visualstudio.
 
 ## Handling dependencies
 
-Before starting with the development, install all necessary dependencies from [requirements-dev.txt](requirements-dev.txt): `pip install -r requirements-dev.txt`.
-This are the dependencies necessary for development only.
-When additional packages are necessary for development add them to requirements-dev.txt.
+All dependencies are defined in [pyproject.toml](pyproject.toml) only.
 
-When additional dependencies are necessary for the Python package under development during runtime:
+Before starting with the development, install the package in editable mode together with all development dependencies: `pip install -e .[dev]`.
 
-- add dependencies to `pyproject.toml` in the dependencies section.
-- provide a `requirements.txt` that includes all this dependencies.
-
-To find all used dependencies, you can use `pipreqs --force`. This will overwrite the existing requirements.txt with an updated version containing all used packages.
-In contrast to pip freeze >requirements.txt, this will only include the used packages, but not their dependencies, and not the installed packages. This can help to prevent version conflicts in dependencies.
-For more information see [stop using pip freeze](https://builtin.com/software-engineering-perspectives/pip-freeze)
+- Runtime dependencies are listed in the `dependencies` section of `pyproject.toml`.
+- Dependencies necessary for development only are listed in the `dev` group of the `[project.optional-dependencies]` section.
 
 ## Starting Implementation
 
@@ -143,7 +137,6 @@ root
 ├── LICENSE -> customize for project, add detailed license information here
 ├── pyproject.toml -> configuration for packaging of Python package with Pip
 ├── README.md -> main readme file, customize for project
-├── requirements.txt -> contains all dependencies, customize for project
 └── template_usage.md -> this file
 
 ```

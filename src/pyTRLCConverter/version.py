@@ -23,7 +23,7 @@
 import importlib.metadata as meta
 import os
 import sys
-import toml
+import tomllib
 
 # Variables ********************************************************************
 
@@ -78,7 +78,8 @@ def init_from_toml():
     """
 
     toml_file = resource_path("pyproject.toml")
-    data = toml.load(toml_file)
+    with open(toml_file, "rb") as file:
+        data = tomllib.load(file)
 
     # Handle license as either a string or a dictionary
     license_field = data["project"]["license"]

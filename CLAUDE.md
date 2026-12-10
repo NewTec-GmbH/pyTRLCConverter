@@ -9,8 +9,7 @@ python -m venv .venv
 source .venv/bin/activate          # Linux/macOS
 # .venv\Scripts\activate.ps1       # Windows PowerShell
 
-pip install -e .
-pip install -r requirements-dev.txt
+pip install -e .[dev]
 ```
 
 ## Common Commands

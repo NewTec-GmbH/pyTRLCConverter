@@ -78,8 +78,7 @@ The *developers* might like to install it in editable mode together with additio
 development tools like `pytest`.
 
 ```bash
-pip install -e .
-pip install -r requirements-dev.txt
+pip install -e .[dev]
 ```
 
 The *users* of the tool install it as usual.
@@ -394,10 +393,9 @@ Used 3rd party libraries which are not part of the standard Python package:
 | [python-docx](https://github.com/python-openxml/python-docx) | Creation of Microsoft Word 2007+ (.docx) files.          | MIT        |
 | [requests](https://github.com/psf/requests)                  | HTTP processing                                          | Apache-2.0 |
 | [sphinx](https://github.com/sphinx-doc/sphinx)               | Using Sphinx for documentation deployment.               | BSD        |
-| [toml](https://github.com/uiri/toml)                         | Parsing [TOML](https://en.wikipedia.org/wiki/TOML)       | MIT        |
 | [trlc](https://github.com/bmw-software-engineering/trlc)     | Treat Requirements Like Code                             | GPL-3.0    |
 
-See also [requirements.txt](requirements.txt).
+See also the dependencies in [pyproject.toml](pyproject.toml).
 
 ## Issues, Ideas And Bugs
 
