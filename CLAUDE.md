@@ -117,7 +117,7 @@ When adding a new converter feature, follow this order to maintain full traceabi
 
 ## Coding Standards
 
-- Follow `coding-guidelines/README.md`: PEP8, Google-style docstrings, max line length 120.
+- Follow `doc/coding-guidelines/README.md`: PEP8, Google-style docstrings, max line length 120.
 - Lint with `.pylintrc` — zero warnings and zero errors required.
 - Every function/method must have exactly one `return` statement.
 - Every module, class, function, and method must have a docstring.

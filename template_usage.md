@@ -74,7 +74,7 @@ For more information see [stop using pip freeze](https://builtin.com/software-en
 
 ## Starting Implementation
 
-Before starting to implement your Python package check the [coding guidelines](coding-guidelines/README.md).
+Before starting to implement your Python package check the [coding guidelines](doc/coding-guidelines/README.md).
 
 ## Package installation
 
@@ -122,9 +122,9 @@ root
 │   ├── python.code-workspace -> contains recomended plugins for VS-Code
 │   ├── settings.json -> useful settings for some plugins
 │   └── template_xxx.code-snippets -> some useful code snippets
-├── coding-guidelines -> Python Coding Guidelines to be used for this project
 ├── dist -> output folder for generated binaries
 ├── doc -> contains package documentation
+│   ├── coding-guidelines -> Python Coding Guidelines to be used for this project
 │   ├── detailed-design -> prepared Sphinx setup for code documentation based on docstrings
 │   │   ├── conf.py -> Sphinx configuration
 │   │   ├── index.rst -> documentation frontpage. Customize for project needs
