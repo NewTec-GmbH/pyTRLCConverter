@@ -237,6 +237,60 @@ def test_tc_markdown_section(record_property, capsys, monkeypatch, tmp_path):
                                      ["valid", "N/A"]])
 
 
+def test_tc_default_values_markdown(record_property, capsys, monkeypatch, tmp_path):
+    # lobster-trace: SwTests.tc_default_values
+    """
+    The software shall convert default values of record components like explicitly assigned values.
+
+    Args:
+        record_property (Any): Used to inject the test case reference into the test results.
+        capsys (Any): Used to capture stdout and stderr.
+        monkeypatch (Any): Used to mock program arguments.
+        tmp_path (Path): Used to create a temporary output directory.
+    """
+    record_property("lobster-trace", "SwTests.tc_default_values")
+
+    # Mock program arguments to convert records which omit components with default values.
+    monkeypatch.setattr("sys.argv", [
+        "pyTRLCConverter",
+        "--source", "./tests/utils/req_default.rsl",
+        "--source", "./tests/utils/single_req_with_default.trlc",
+        "--out", str(tmp_path),
+        "markdown",
+        "--single-document",
+    ])
+
+    # Expect the program to run without any exceptions.
+    main()
+
+    # Capture stdout and stderr.
+    captured = capsys.readouterr()
+    # Check that no errors were reported.
+    assert captured.err == ""
+
+    # The omitted components of req_default get the default values, req_explicit keeps its own values.
+    with open(tmp_path / "output.md", "r", encoding='utf-8') as generated_md:
+        lines = generated_md.readlines()
+        line_index = 0
+        line_index += _assert_heading(lines[line_index:], 1, "Specification")
+        line_index += _assert_empty_line(lines[line_index:])
+        line_index += _assert_heading(lines[line_index:], 3, r"req\_default")
+        line_index += _assert_empty_line(lines[line_index:])
+        line_index += _assert_table(lines[line_index:],
+                                    [["Attribute Name", "Attribute Value"]],
+                                    [["description", "Uses defaults"],
+                                     ["status", r"Status\.draft"],
+                                     ["priority", "3"]])
+        line_index += _assert_empty_line(lines[line_index:])
+        line_index += _assert_heading(lines[line_index:], 3, r"req\_explicit")
+        line_index += _assert_empty_line(lines[line_index:])
+        line_index += _assert_table(lines[line_index:],
+                                    [["Attribute Name", "Attribute Value"]],
+                                    [["description", "Overrides"],
+                                     ["status", r"Status\.valid"],
+                                     ["priority", "1"]])
+
+
 def test_tc_markdown_escape(record_property):
     # lobster-trace: SwTests.tc_markdown_escape
     """

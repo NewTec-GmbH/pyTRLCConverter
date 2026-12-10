@@ -284,6 +284,65 @@ def test_tc_reqif_record_reference_array_relation(record_property, capsys, monke
     }
 
 
+def test_tc_reqif_relation_mixed_array(record_property, capsys, monkeypatch, tmp_path: Path):
+    # lobster-trace: SwTests.tc_reqif_relation_mixed_array
+    """The ReqIF converter shall emit spec-relations for the references of a mixed union array
+    and warn once about the non-reference values that are not exported.
+
+    Args:
+        record_property (Any): Used to inject the test case reference into the test results.
+        capsys (Any): Used to capture stdout and stderr.
+        monkeypatch (Any): Used to mock program arguments.
+        tmp_path (Path): Used to create a temporary output directory.
+    """
+    record_property("lobster-trace", "SwTests.tc_reqif_relation_mixed_array")
+
+    monkeypatch.setattr("sys.argv", [
+        "pyTRLCConverter",
+        "--source", "./tests/utils/req_union_tuple.rsl",
+        "--source", "./tests/utils/union_tuple_records.trlc",
+        "--out", str(tmp_path),
+        "reqif",
+        "--single-document"
+    ])
+
+    main()
+
+    captured = capsys.readouterr()
+    warning_lines = [line for line in captured.err.splitlines() if line.strip() != ""]
+    assert len(warning_lines) == 1
+    assert "Warning: Attribute 'items' of record 'rel_mixed'" in warning_lines[0]
+    assert "1 non-reference value(s)" in warning_lines[0]
+
+    output_file = os.path.join(tmp_path, ReqifConverter.OUTPUT_FILE_NAME_DEFAULT)
+    assert os.path.isfile(output_file)
+    bundle = _parse_reqif(output_file)
+
+    items_relation_type = _find_spec_relation_type_by_long_name(bundle, "items")
+    rel_mixed = _find_spec_object_by_long_name(bundle, "rel_mixed")
+    req_a = _find_spec_object_by_long_name(bundle, "req_a")
+    req_b = _find_spec_object_by_long_name(bundle, "req_b")
+
+    assert items_relation_type is not None
+    assert rel_mixed is not None
+    assert req_a is not None
+    assert req_b is not None
+
+    assert bundle.core_content is not None
+    assert bundle.core_content.req_if_content is not None
+    assert bundle.core_content.req_if_content.spec_relations is not None
+
+    relation_pairs = {
+        (relation.source, relation.target, relation.relation_type_ref)
+        for relation in bundle.core_content.req_if_content.spec_relations
+    }
+
+    assert relation_pairs == {
+        (rel_mixed.identifier, req_a.identifier, items_relation_type.identifier),
+        (rel_mixed.identifier, req_b.identifier, items_relation_type.identifier)
+    }
+
+
 def test_tc_reqif_enum(record_property, capsys, monkeypatch, tmp_path: Path):
     # lobster-trace: SwTests.tc_reqif_enum
     """The ReqIF converter shall convert a TRLC enumeration attribute to DATATYPE-DEFINITION-ENUMERATION.
@@ -378,6 +437,57 @@ def test_tc_reqif_enum_null(record_property, capsys, monkeypatch, tmp_path: Path
     # Verify no ATTRIBUTE-VALUE-ENUMERATION is present for the null status field.
     for attribute in spec_object.attributes:
         assert attribute.attribute_type != SpecObjectAttributeType.ENUMERATION
+
+    # Verify ReqIF XSD compliance.
+    _assert_reqif_v12_compliance(output_file, tmp_path)
+
+
+def test_tc_default_values_reqif(record_property, capsys, monkeypatch, tmp_path: Path):
+    # lobster-trace: SwTests.tc_default_values
+    """The ReqIF converter shall export default values of omitted record components like explicit values.
+
+    Args:
+        record_property (Any): Used to inject the test case reference into the test results.
+        capsys (Any): Used to capture stdout and stderr.
+        monkeypatch (Any): Used to mock program arguments.
+        tmp_path (Path): Used to create a temporary output directory.
+    """
+    record_property("lobster-trace", "SwTests.tc_default_values")
+
+    monkeypatch.setattr("sys.argv", [
+        "pyTRLCConverter",
+        "--source", "./tests/utils/req_default.rsl",
+        "--source", "./tests/utils/single_req_with_default.trlc",
+        "--out", str(tmp_path),
+        "reqif",
+        "--single-document"
+    ])
+
+    main()
+
+    captured = capsys.readouterr()
+    assert captured.err == ""
+
+    output_file = os.path.join(tmp_path, ReqifConverter.OUTPUT_FILE_NAME_DEFAULT)
+    bundle = _parse_reqif(output_file)
+
+    status_datatype = _find_datatype_by_long_name(bundle, "Status")
+    assert status_datatype is not None
+    draft_value = next(v for v in status_datatype.values if v.long_name == "draft")
+
+    spec_object = _find_spec_object_by_long_name(bundle, "req_default")
+    assert spec_object is not None
+
+    # The omitted status component shall reference the default ENUM-VALUE "draft".
+    status_attribute = _find_attribute_by_identifier(spec_object, _find_attribute_identifier(bundle, "status"))
+    assert status_attribute is not None
+    assert status_attribute.attribute_type == SpecObjectAttributeType.ENUMERATION
+    assert draft_value.identifier in status_attribute.value
+
+    # The omitted priority component shall carry the default value 3.
+    priority_attribute = _find_attribute_by_identifier(spec_object, _find_attribute_identifier(bundle, "priority"))
+    assert priority_attribute is not None
+    assert "3" in str(priority_attribute.value)
 
     # Verify ReqIF XSD compliance.
     _assert_reqif_v12_compliance(output_file, tmp_path)

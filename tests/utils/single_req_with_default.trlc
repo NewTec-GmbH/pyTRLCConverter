@@ -1,0 +1,11 @@
+package Defaults
+
+Requirement req_default {
+    description = "Uses defaults"
+}
+
+Requirement req_explicit {
+    description = "Overrides"
+    status      = Status.valid
+    priority    = 1
+}

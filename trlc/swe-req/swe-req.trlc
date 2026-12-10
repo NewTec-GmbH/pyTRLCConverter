@@ -69,6 +69,13 @@ section "SW Requirements" {
                 valid_status = AbstractRequirements.VALID_STATUS.valid
             }
 
+            SwReq sw_req_default_values {
+                description = "The software shall convert the default value of a record component, as declared in the TRLC model, like an explicitly assigned value if the component is not set in the record object."
+                verification_criteria = "Verify by converting a record object that omits a component with a declared default value and checking that the default value appears in the output."
+                valid_status = AbstractRequirements.VALID_STATUS.valid
+                derived = [sw_req_process_trlc_symbols]
+            }
+
             SwReq sw_req_destination_format {
                 description = "The software shall convert the TRLC files to the required destination format."
                 verification_criteria = "Verify by converting to one or more destination formats. Depended on the available formats."
@@ -575,6 +582,13 @@ section "SW Requirements" {
                     verification_criteria = "Verify by converting TRLC records with record reference fields and checking that the generated ReqIF document contains SPEC-RELATION entries linking source and target spec-objects with the correct relation type."
                     valid_status = AbstractRequirements.VALID_STATUS.valid
                     derived = [sw_req_reqif_record]
+                }
+
+                SwReq sw_req_reqif_relation_mixed_array {
+                    description = "If an array attribute contains record references and other values (e.g. tuple values of a union type), the ReqIF converter shall create one SPEC-RELATION per record reference and shall report a warning that names the attribute and the record, stating that the non-reference values are not exported."
+                    verification_criteria = "Verify by converting a TRLC record whose array attribute mixes record references and tuple values, checking that one SPEC-RELATION per reference exists and that exactly one warning for this attribute is written to stderr."
+                    valid_status = AbstractRequirements.VALID_STATUS.valid
+                    derived = [sw_req_reqif_relation]
                 }
             }
 

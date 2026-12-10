@@ -1096,7 +1096,11 @@ class ReqifConverter(BaseConverter):
     def _queue_spec_relations_from_expression(self, source_record: Record_Object, expression: Expression,
                                               relation_name: str) -> bool:
         # lobster-trace: SwRequirements.sw_req_reqif_relation
+        # lobster-trace: SwRequirements.sw_req_reqif_relation_mixed_array
         """Queue ReqIF spec relations from a TRLC expression if it consists of record references.
+
+        If the expression mixes record references with other values (e.g. tuple values of a
+        union type), the other values are not exported and a warning is reported once.
 
         Args:
             source_record (Record_Object): Source record containing the reference expression.
@@ -1106,24 +1110,70 @@ class ReqifConverter(BaseConverter):
         Returns:
             bool: True if the expression was handled as one or more record references.
         """
+        has_record_references = self._queue_spec_relations_recursive(source_record, expression, relation_name)
+
+        if has_record_references is True:
+            non_reference_count = self._count_non_reference_items(expression)
+
+            if non_reference_count > 0:
+                log_error(f"Warning: Attribute '{relation_name}' of record '{source_record.name}' mixes record "
+                          f"references with {non_reference_count} non-reference value(s); non-reference values "
+                          "are not exported to ReqIF.")
+
+        return has_record_references
+
+    def _queue_spec_relations_recursive(self, source_record: Record_Object, expression: Expression,
+                                        relation_name: str) -> bool:
+        # lobster-trace: SwRequirements.sw_req_reqif_relation
+        # lobster-trace: SwRequirements.sw_req_reqif_relation_mixed_array
+        """Queue ReqIF spec relations for all record references in a TRLC expression, including nested arrays.
+
+        Args:
+            source_record (Record_Object): Source record containing the reference expression.
+            expression (Expression): TRLC field expression to inspect.
+            relation_name (str): TRLC field name that defines the relation type.
+
+        Returns:
+            bool: True if the expression contains one or more record references.
+        """
+        has_record_references = False
+
         if isinstance(expression, Record_Reference):
             self._queue_spec_relation(source_record, expression, relation_name)
-            return True
+            has_record_references = True
 
-        if isinstance(expression, Array_Aggregate):
-            has_record_references = False
-
+        elif isinstance(expression, Array_Aggregate):
             for item in expression.value:
-                item_is_relation = self._queue_spec_relations_from_expression(
+                item_is_relation = self._queue_spec_relations_recursive(
                     source_record,
                     item,
                     relation_name
                 )
                 has_record_references = has_record_references or item_is_relation
 
-            return has_record_references
+        return has_record_references
 
-        return False
+    def _count_non_reference_items(self, expression: Expression) -> int:
+        # lobster-trace: SwRequirements.sw_req_reqif_relation
+        # lobster-trace: SwRequirements.sw_req_reqif_relation_mixed_array
+        """Count the values in a TRLC expression that are not record references, including nested arrays.
+
+        Args:
+            expression (Expression): TRLC field expression to inspect.
+
+        Returns:
+            int: Number of values that are neither record references nor arrays.
+        """
+        count = 0
+
+        if isinstance(expression, Array_Aggregate):
+            for item in expression.value:
+                count += self._count_non_reference_items(item)
+
+        elif not isinstance(expression, Record_Reference):
+            count = 1
+
+        return count
 
     def _ensure_spec_relation_type(self, relation_type_key: str, long_name: str) -> str:
         # lobster-trace: SwRequirements.sw_req_reqif_relation

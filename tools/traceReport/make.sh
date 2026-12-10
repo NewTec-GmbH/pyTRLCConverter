@@ -63,7 +63,7 @@ SW_CODE_LOBSTER_OUT=$OUTPUT_DIR/sw_code-lobster.json
 SW_TEST_CODE_SOURCES=./../../tests
 SW_TEST_CODE_LOBSTER_OUT=$OUTPUT_DIR/sw_test_code-lobster.json
 
-SW_REQ_LOBSTER_REPORT_CONF=./lobster-report-sw-req.conf
+SW_REQ_LOBSTER_REPORT_CONF=./lobster-report-sw-req.yaml
 SW_REQ_LOBSTER_REPORT_OUT=$OUTPUT_DIR/lobster-report-sw-req-lobster.json
 SW_REQ_LOBSTER_ONLINE_REPORT_CONF=$OUTPUT_DIR/online_report_config.yaml
 
