@@ -793,7 +793,7 @@ section "SW Requirements" {
         }
 
         SwConstraint sw_constraint_prg_lang {
-            description = "The software shall be implemented in the Python programming language >= v3.10."
+            description = "The software shall be implemented in the Python programming language >= v3.11."
             valid_status = AbstractRequirements.VALID_STATUS.valid
             note = "TRLC as 3rd party library may imply additional restrictions on supported versions."
         }

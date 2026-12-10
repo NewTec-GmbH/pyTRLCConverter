@@ -37,7 +37,7 @@ section "SW Architecture" {
 
     section "General" {
         SwArchSpec sw_arch_python_python {
-            description = "The pyTRLCConverter tool is implemented using Python v3.10 or higher and additional libraries available for Windows and Linux operating systems."
+            description = "The pyTRLCConverter tool is implemented using Python v3.11 or higher and additional libraries available for Windows and Linux operating systems."
             verification_criteria = "CI testing on Linux and Windows hosts."
             satisfies = [
                 SwRequirements.sw_constraint_os_win,
